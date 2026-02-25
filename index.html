@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Qarshi shahar 3-son texnikumi - Rasmiy veb-sayti</title>
+    <meta name="title" content="Qarshi shahar 3-son texnikumi">
+    <meta name="description" content="Qarshi shahar 3-son texnikumi (Qarshi politexnika kasb-hunar texnikumi) rasmiy sayti. Yangiliklar, statistika va yo'nalishlar.">
+    <meta name="keywords" content="Qarshi shahar 3-son texnikumi, Qarshi 3-sonli texnikum, Qarshi texnikum, Qarshi politexnika kasb-hunar texnikumi">
+    <meta name="author" content="Mardonbek Choriyev">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Qarshi shahar 3-son texnikumi">
+    <meta property="og:description" content="Texnikum hayoti va yangiliklari haqida batafsil ma'lumot.">
+    <meta property="og:url" content="https://mardonbekchoriyev37-ctrl.github.io/Qarshi-3-sonly-texnikum-/">
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+    <style>
+        :root { --primary: #1e3c72; --orange: #e67e22; --green: #27ae60; --bg: #f4f7f6; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--bg); }
+        
+        /* Header */
+        .header { background: linear-gradient(135deg, var(--primary), #2a5298); color: white; padding: 45px 20px; text-align: center; }
+        
+        /* Statistika */
+        .stat-banner { display: flex; justify-content: center; gap: 40px; background: white; padding: 15px 40px; margin: -25px auto 25px; width: fit-content; border-radius: 50px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); position: relative; z-index: 10; }
+        .stat-item { text-align: center; }
+        .stat-item span { display: block; color: var(--primary); font-size: 26px; font-weight: bold; }
+
+        /* Menu */
+        nav { background: #34495e; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 1000; }
+        nav a { color: white; margin: 0 20px; text-decoration: none; font-weight: bold; cursor: pointer; text-transform: uppercase; }
+
+        .container { padding: 30px 20px; max-width: 1200px; margin: auto; }
+        .hidden { display: none; }
+
+        /* Admin Paneli */
+        .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .admin-box { background: white; padding: 25px; border-radius: 15px; border-top: 5px solid var(--orange); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { background: var(--green); color: white; border: none; padding: 12px; cursor: pointer; border-radius: 8px; width: 100%; font-weight: bold; }
+
+        /* Postlar Dizayni */
+        .display-area { display: grid; grid-template-columns: repeat(auto-fill, minmax(450px, 1fr)); gap: 30px; }
+        .item-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+        .item-card img { width: 100%; height: auto; display: block; background: #000; object-fit: contain; max-height: 850px; }
+        .card-text { padding: 25px; font-size: 19px; line-height: 1.6; color: #333; }
+        
+        .delete-btn { background: #e74c3c; width: 80%; margin: 10px auto 20px; display: block; }
+
+        /* Xarita */
+        .map-container { margin-top: 50px; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Qarshi shahar 3-son texnikumi</h1>
+</div>
+
+<div class="stat-banner">
+    <div class="stat-item">O'qituvchilar <span id="count-tea">0</span></div>
+    <div class="stat-item">O'quvchilar <span id="count-stu">0</span></div>
+</div>
+
+<nav>
+    <a onclick="showSection('home')">🏠 Bosh sahifa</a>
+    <a onclick="showSection('location')">📍 Joylashuv</a>
+    <a onclick="showSection('login')" style="color:#f1c40f">🔐 Admin</a>
+</nav>
+
+<div class="container">
+    <div id="homeSection">
+        <div id="mainDisplay" class="display-area"></div>
+    </div>
+
+    <div id="locationSection" class="hidden">
+        <h2 style="text-align: center; color: var(--primary);">Bizning manzil</h2>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3119.5398642139683!2d65.80373857642633!3d38.85437814917525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f4ea9f9e30a59ed%3A0xe5f84d3393b4a200!2sQarshi%20politexnika%20kasb-hunar%20texnikumi!5e0!3m2!1suz!2suz!4v1716382000000!5m2!1suz!2suz" 
+                    width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <p style="text-align: center; margin-top: 20px; font-size: 18px;">Manzil: Qarshi shahri, Politexnika ko'chasi, 3-sonli texnikum.</p>
+    </div>
+
+    <div id="loginSection" class="hidden">
+        <div style="max-width: 350px; margin: 100px auto; background: white; padding: 40px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            <h3 style="color: var(--primary);">Admin Kirish</h3>
+            <input type="password" id="adminPass" placeholder="Maxfiy parolni kiriting">
+            <button onclick="checkPass()">Kirish</button>
+        </div>
+    </div>
+
+    <div id="adminSection" class="hidden">
+        <div class="admin-grid">
+            <div class="admin-box">
+                <h3>📊 Statistika</h3>
+                <input type="number" id="inpTea" placeholder="O'qituvchilar">
+                <input type="number" id="inpStu" placeholder="O'quvchilar">
+                <button onclick="updateStats()" style="background:var(--primary)">Yangilash</button>
+            </div>
+            <div class="admin-box">
+                <h3>📝 Matnli Post</h3>
+                <textarea id="textOnlyInput" rows="3" placeholder="Yangilik matni..."></textarea>
+                <button onclick="addTextPost()">Matnni chiqarish</button>
+            </div>
+            <div class="admin-box">
+                <h3>🖼 Rasmli Post</h3>
+                <input type="file" id="imageOnlyInput" accept="image/*">
+                <button onclick="addImagePost()">Rasmni chiqarish</button>
+            </div>
+        </div>
+        <div id="adminDisplay" class="display-area"></div>
+    </div>
+</div>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyCiBUkEiYTLo4vlssE-LI3I13NyArxrWkc",
+        authDomain: "flutter-ai-playground-56d9c.firebaseapp.com",
+        databaseURL: "https://flutter-ai-playground-56d9c-default-rtdb.firebaseio.com",
+        projectId: "flutter-ai-playground-56d9c",
+        storageBucket: "flutter-ai-playground-56d9c.firebasestorage.app",
+        messagingSenderId: "73758757825",
+        appId: "1:73758757825:web:41bac6e2ce4b7b407a1540"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    let posts = [];
+    let stats = { tea: 0, stu: 0 };
+
+    db.ref('texnikumData').on('value', (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+            posts = data.posts || [];
+            stats = data.stats || { tea: 0, stu: 0 };
+            renderAll();
+        }
+    });
+
+    function showSection(s) {
+        ['home', 'login', 'admin', 'location'].forEach(x => {
+            const el = document.getElementById(x+'Section');
+            if(el) el.classList.add('hidden');
+        });
+        document.getElementById(s+'Section').classList.remove('hidden');
+    }
+
+    function checkPass() {
+        if(document.getElementById('adminPass').value === "7767") {
+            showSection('admin');
+        } else {
+            alert("Parol xato!");
+        }
+        document.getElementById('adminPass').value = "";
+    }
+
+    function addTextPost() {
+        const text = document.getElementById('textOnlyInput').value;
+        if(!text) return alert("Matn kiriting!");
+        posts.push({ id: Date.now(), type: 'text', content: text });
+        document.getElementById('textOnlyInput').value = "";
+        sync();
+    }
+
+    function addImagePost() {
+        const file = document.getElementById('imageOnlyInput').files[0];
+        if(!file) return alert("Rasm tanlang!");
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => {
+            posts.push({ id: Date.now(), type: 'image', src: reader.result });
+            document.getElementById('imageOnlyInput').value = "";
+            sync();
+        };
+    }
+
+    function updateStats() {
+        stats.tea = document.getElementById('inpTea').value || stats.tea;
+        stats.stu = document.getElementById('inpStu').value || stats.stu;
+        sync();
+        alert("Statistika yangilandi!");
+    }
+
+    function deletePost(id) {
+        if(confirm("Post o'chirilsinmi?")) {
+            posts = posts.filter(p => p.id !== id);
+            sync();
+        }
+    }
+
+    function sync() {
+        db.ref('texnikumData').set({ posts: posts, stats: stats });
+    }
+
+    function renderAll() {
+        document.getElementById('count-tea').innerText = stats.tea;
+        document.getElementById('count-stu').innerText = stats.stu;
+        const main = document.getElementById('mainDisplay');
+        const admin = document.getElementById('adminDisplay');
+        main.innerHTML = ""; admin.innerHTML = "";
+
+        posts.forEach(p => {
+            let html = p.type === 'text' 
+                ? `<div class="card-text"><p>${p.content}</p></div>`
+                : `<img src="${p.src}">`;
+            
+            const cardHTML = `<div class="item-card">${html}</div>`;
+            
+            const mDiv = document.createElement('div');
+            mDiv.innerHTML = cardHTML;
+            main.prepend(mDiv.firstChild);
+
+            const aDiv = document.createElement('div');
+            aDiv.className = "item-card";
+            aDiv.innerHTML = html + `<button class="delete-btn" onclick="deletePost(${p.id})">O'chirish</button>`;
+            admin.prepend(aDiv);
+        });
+    }
+</script>
+</body>
+</html>
